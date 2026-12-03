@@ -776,8 +776,8 @@ export default function HomePage() {
                 <h2 className="card-title">2. Hasil Analisis Kecocokan (mBERT + Cosine)</h2>
                 <p className="card-subtitle">
                   {isAdmin
-                    ? "Mode Admin: Anda dapat mengoreksi kategori (Combobox) & nilai Cosine (Numeric Up-Down), lalu klik Validasi untuk menyimpan ke CSV & Re-train model."
-                    : "Mode User Biasa: Menampilkan hasil klasifikasi dan persentase kecocokan secara langsung (teks biasa)."}
+                    ? "Mode Admin: Anda dapat mengoreksi label kategori & nilai Cosine, lalu klik Validasi untuk menyimpan ke CSV & Re-train model."
+                    : "Mode User Biasa: Menampilkan hasil klasifikasi dan persentase kecocokan."}
                 </p>
               </div>
             </div>
@@ -824,7 +824,7 @@ export default function HomePage() {
                             htmlFor="admin-category-combobox"
                             style={{ display: "block", fontSize: "0.75rem", fontWeight: 600, marginBottom: "0.2rem" }}
                           >
-                            Kategori (Combobox)
+                            Kategori
                           </label>
                           <select
                             id="admin-category-combobox"
@@ -844,7 +844,7 @@ export default function HomePage() {
                             htmlFor="admin-cosine-updown"
                             style={{ display: "block", fontSize: "0.75rem", fontWeight: 600, marginBottom: "0.2rem" }}
                           >
-                            Nilai Cosine (Numeric Up-Down)
+                            Cosine Similarity
                           </label>
                           <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
                             <span style={{ fontSize: "1.2rem", fontWeight: 600 }}>(</span>
