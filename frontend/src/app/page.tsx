@@ -535,7 +535,7 @@ export default function HomePage() {
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
             {isAdmin ? (
               <>
-                <span className="role-pill role-pill-admin">Mode Admin ({adminUsername})</span>
+                <span className="role-pill role-pill-admin">Mode Admin</span>
                 <button
                   type="button"
                   className="btn btn-outline"
@@ -773,7 +773,7 @@ export default function HomePage() {
           <section className="card">
             <div className="card-header">
               <div>
-                <h2 className="card-title">2. Hasil Analisis Kecocokan (mBERT + Cosine)</h2>
+                <h2 className="card-title">2. Hasil Analisis Kecocokan</h2>
                 <p className="card-subtitle">
                   {isAdmin
                     ? "Mode Admin: Anda dapat mengoreksi label kategori & nilai Cosine, lalu klik Validasi untuk menyimpan ke CSV & Re-train model."
@@ -1141,7 +1141,7 @@ export default function HomePage() {
             <div className="card-header">
               <div>
                 <h2 className="card-title">
-                  3. Chart Rangkuman Hasil Pemrosesan &amp; Distribusi Dataset (Khusus Admin)
+                  3. Chart Rangkuman Hasil Pemrosesan &amp; Distribusi Dataset
                 </h2>
                 <p className="card-subtitle">
                   Visualisasi persentase klasifikasi <strong>Fit</strong>, <strong>Close Fit</strong>, dan{" "}
