@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
 
     # Security & JWT (Hardcoded Admin Credentials as per Supervisor Whiteboard)
-    SECRET_KEY: str = "SUPER_SECRET_KEY_CHANGE_THIS_IN_PRODUCTION_JWT_SECRET_KEY_12345"
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "SUPER_SECRET_KEY_CHANGE_THIS_IN_PRODUCTION_JWT_SECRET_KEY_12345")
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     ADMIN_USERNAME: str = os.getenv("ADMIN_USERNAME", "admin")
@@ -27,16 +27,25 @@ class Settings(BaseSettings):
         os.path.join(BASE_DIR, "data", "analysis_history.json"),
     )
 
-    # CORS settings (Frontend Next.js)
+    # CORS settings (Frontend Next.js + Cloudflare Workers)
     BACKEND_CORS_ORIGINS: List[str] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:3001",
         "http://127.0.0.1:3001",
     ]
+    CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "")
+    CORS_ORIGIN_REGEX: str = os.getenv("CORS_ORIGIN_REGEX", r"https://.*\.workers\.dev")
 
-    # mBERT NLP Configuration
+    @property
+    def all_cors_origins(self) -> List[str]:
+        extra = [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        return list(dict.fromkeys([*self.BACKEND_CORS_ORIGINS, *extra]))
+
+    # mBERT NLP Configuration & Optional Hugging Face Hub Model Download
     MODEL_NAME: str = "bert-base-multilingual-cased"
+    HF_MODEL_REPO_ID: str = os.getenv("HF_MODEL_REPO_ID", "")
+    HF_MODEL_FILENAME: str = os.getenv("HF_MODEL_FILENAME", "best_siamese_mbert_cosine.pt")
     FINE_TUNED_MODEL_PATH: str = os.getenv(
         "FINE_TUNED_MODEL_PATH",
         os.path.join(

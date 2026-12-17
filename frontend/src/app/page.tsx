@@ -312,7 +312,10 @@ export default function HomePage() {
         fetchAdminStats(token);
       }
     } catch (err: any) {
-      setAnalyzeError(err.message || "Gagal menghubungi server backend di port 8000.");
+      setAnalyzeError(
+        err.message ||
+          "Gagal menghubungi server backend. Jika server baru bangun dari mode sleep, tunggu beberapa detik lalu coba lagi."
+      );
     } finally {
       setAnalyzing(false);
     }

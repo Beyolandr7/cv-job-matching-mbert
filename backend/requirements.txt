@@ -13,6 +13,7 @@ pypdf>=4.1.0
 # Machine Learning & NLP
 torch>=2.2.0
 transformers>=4.38.0
+huggingface-hub>=0.23.0
 numpy>=1.26.0
 pandas>=2.2.0
 scikit-learn>=1.4.0

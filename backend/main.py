@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import logging
+import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,7 +33,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.BACKEND_CORS_ORIGINS,
+    allow_origins=settings.all_cors_origins,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -42,10 +44,17 @@ app.include_router(auth_router, prefix=f"{settings.API_V1_STR}/auth", tags=["Aut
 app.include_router(matching_router, prefix=f"{settings.API_V1_STR}/matching", tags=["Matching"])
 
 
+@app.get("/", tags=["Health"])
+def root() -> dict:
+    return {"status": "ok", "service": settings.PROJECT_NAME, "health": "/health", "docs": "/docs"}
+
+
 @app.get("/health", tags=["Health"])
 def health_check() -> dict:
     return {"status": "ok", "service": settings.PROJECT_NAME}
 
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    port = int(os.getenv("PORT", "8000"))
+    reload_enabled = os.getenv("UVICORN_RELOAD", "true").lower() == "true"
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=reload_enabled)

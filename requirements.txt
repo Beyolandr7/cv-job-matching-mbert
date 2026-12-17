@@ -1,0 +1,21 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Web Framework & Server
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+python-multipart>=0.0.9
+pydantic-settings>=2.2.0
+
+# Security (JWT only)
+python-jose[cryptography]>=3.3.0
+
+# PDF Ingestion
+pypdf>=4.1.0
+
+# Machine Learning & NLP (CPU-only PyTorch for Free HF Spaces)
+torch>=2.2.0
+transformers>=4.38.0
+huggingface-hub>=0.23.0
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.4.0

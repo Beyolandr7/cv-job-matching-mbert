@@ -193,7 +193,8 @@ class MBERTMatchingService:
         self.fine_tuned_path: str = settings.FINE_TUNED_MODEL_PATH
         self.tokenizer: Optional[AutoTokenizer] = None
         self.model: Optional[SiameseMBERTCosineExtractor] = None
-        self.device: str = "cuda" if torch.cuda.is_available() else "cpu"
+        force_cpu = os.getenv("FORCE_CPU", "true" if os.getenv("SPACE_ID") else "false").lower() == "true"
+        self.device: str = "cpu" if force_cpu else ("cuda" if torch.cuda.is_available() else "cpu")
         self._is_loaded: bool = False
         self._is_fine_tuned: bool = False
 
@@ -209,6 +210,30 @@ class MBERTMatchingService:
             logger.info("Loading mBERT tokenizer & Siamese architecture ('%s') on '%s'...", self.model_name, self.device)
             self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
             self.model = SiameseMBERTCosineExtractor(model_name=self.model_name)
+
+            if (
+                self.fine_tuned_path
+                and not os.path.exists(self.fine_tuned_path)
+                and settings.HF_MODEL_REPO_ID
+            ):
+                from huggingface_hub import hf_hub_download
+
+                os.makedirs(os.path.dirname(self.fine_tuned_path), exist_ok=True)
+                logger.info(
+                    "Downloading fine-tuned weights '%s' from Hugging Face Hub repo '%s'...",
+                    settings.HF_MODEL_FILENAME,
+                    settings.HF_MODEL_REPO_ID,
+                )
+                downloaded_path = hf_hub_download(
+                    repo_id=settings.HF_MODEL_REPO_ID,
+                    filename=settings.HF_MODEL_FILENAME,
+                    local_dir=os.path.dirname(self.fine_tuned_path),
+                    token=os.getenv("HF_TOKEN") or None,
+                )
+                if os.path.abspath(downloaded_path) != os.path.abspath(self.fine_tuned_path):
+                    import shutil
+
+                    shutil.copyfile(downloaded_path, self.fine_tuned_path)
 
             if self.fine_tuned_path and os.path.exists(self.fine_tuned_path):
                 logger.info("Loading fine-tuned Siamese mBERT weights from '%s'...", self.fine_tuned_path)
